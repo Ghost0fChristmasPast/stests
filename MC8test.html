@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Marie Curie Test (8 класс)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --success: #16a34a;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #watermark-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+    opacity: 0.11;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-content: space-around;
+  }
+  .watermark-item {
+    transform: rotate(-28deg);
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    padding: 24px;
+    white-space: nowrap;
+  }
+  #blur-shield {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.98);
+    color: #fff;
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .container {
+    width: 100%;
+    max-width: 600px;
+    min-height: 100dvh;
+    background: var(--card);
+    padding: 18px 16px 28px;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 640px) {
+    body { padding: 20px; justify-content: center; }
+    .container {
+      min-height: auto;
+      border-radius: 18px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      padding: 28px;
+    }
+  }
+  h1 { font-size: 22px; margin: 0 0 6px; line-height: 1.25; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  .badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-easy { background: #dcfce7; color: #166534; }
+  .badge-medium { background: #fef3c7; color: #92400e; }
+  .badge-hard { background: #fee2e2; color: #991b1b; }
+  .input-group { margin-bottom: 14px; }
+  .input-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .input-group input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    font-size: 16px;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .input-group input:focus { outline: none; border-color: var(--primary); }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    min-height: 52px;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.99); background: var(--primary-dark); }
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .timer-box {
+    font-size: 16px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+  .timer-box.danger {
+    background: #fee2e2;
+    color: var(--danger);
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+  .text-toggle {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-weight: 600;
+    width: 100%;
+    text-align: left;
+  }
+  .reading-passage {
+    display: none;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    padding: 12px;
+    margin-bottom: 16px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    max-height: 36vh;
+    overflow-y: auto;
+    border-radius: 0 8px 8px 0;
+  }
+  .question-text { font-size: 17px; font-weight: 600; line-height: 1.45; margin-bottom: 16px; }
+  .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .option-item {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15.5px;
+    line-height: 1.35;
+  }
+  .option-item.selected { border-color: var(--primary); background: #eff6ff; font-weight: 600; }
+  .option-item input { margin-right: 12px; width: 20px; height: 20px; flex-shrink: 0; }
+  .grade-circle {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 14px;
+    color: #fff;
+    font-weight: 800;
+  }
+  .grade-5 { background: var(--success); }
+  .grade-4 { background: var(--primary); }
+  .grade-3 { background: var(--warning); }
+  .grade-2 { background: var(--danger); }
+  .rules-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    margin-bottom: 16px;
+    line-height: 1.45;
+  }
+  .review-list { text-align: left; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .review-card { padding: 12px; border-radius: 10px; border: 1.5px solid #e2e8f0; font-size: 14px; line-height: 1.4; }
+  .review-card.ok { border-color: #86efac; background: #f0fdf4; }
+  .review-card.err { border-color: #fca5a5; background: #fef2f2; }
+  .hidden { display: none !important; }
+  @media print { body { display: none !important; } }
+</style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;" onpaste="return false;">
+
+<div id="watermark-layer"></div>
+
+<div id="blur-shield">
+  <h2 style="color: #f87171; font-size: 22px;">⚠️ Выход с экрана теста!</h2>
+  <p style="max-width: 360px; font-size: 15px; line-height: 1.5;">
+    Сворачивание браузера и переход в другие приложения запрещены.<br>
+    Нарушение: <strong><span id="violation-count">0</span> из 2</strong>.
+  </p>
+  <button class="btn" style="max-width: 260px; margin-top: 16px;" onclick="resumeTest()">Вернуться к тесту</button>
+</div>
+
+<div class="container">
+  <!-- Экран 1: Вход -->
+  <div id="start-screen">
+    <h1 id="test-title">Marie Curie: Reading Test</h1>
+    <p style="color: var(--muted); font-size: 14px; margin-top: 0;">Spotlight 8 • Module 3d • 8 класс</p>
+
+    <div class="rules-box">
+      <strong>Правила работы:</strong>
+      <ul style="margin: 6px 0 0 18px; padding: 0;">
+        <li>Доступна <strong>1 попытка</strong> с этого телефона/устройства.</li>
+        <li>Вопросы идут по одному, вернуться назад нельзя.</li>
+        <li>Таймер на вопрос: <strong>25 / 35 / 45 сек.</strong></li>
+        <li>При сворачивании браузера более 1 раза ставится «2».</li>
+      </ul>
+    </div>
+
+    <div class="input-group">
+      <label for="student-name">Фамилия и Имя:</label>
+      <input type="text" id="student-name" placeholder="Иванов Иван" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label for="student-class">Класс:</label>
+      <input type="text" id="student-class" placeholder="8А" autocomplete="off">
+    </div>
+
+    <button class="btn" onclick="startTest()">Начать тест</button>
+  </div>
+
+  <!-- Экран 2: Вопросы -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header-bar">
+      <div>
+        <span id="q-counter" style="font-weight: 700; font-size: 15px;">1 / 15</span>
+        <span id="q-difficulty" class="badge badge-easy" style="margin-left: 6px;">Базовый</span>
+      </div>
+      <div id="timer" class="timer-box">00:25</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <button type="button" class="text-toggle" onclick="toggleText()">📖 Открыть / скрыть текст (Marie Curie)</button>
+    <div id="reading-passage" class="reading-passage">
+      Marie Curie was born Maria Sklodowski in Warsaw, Poland in 1867. She was the youngest of five children. Her parents <strong>worked</strong> as teachers and they brought her up to love learning. Her mother died in 1877. Manya, as they called her, and her sisters had to get jobs.<br><br>
+      Manya became a <em>tutor</em> for a family. She enjoyed her <strong>time</strong> there and could send money to her father and her sister, Bronya, who was studying medicine in Paris.<br><br>
+      When her sister got married, she invited Manya to live with them and study at the Sorbonne. It was then that she <strong>changed</strong> her name to Marie. Marie studied Physics and Maths and got her Master's degree in both subjects. When she graduated from university, she started research <strong>into</strong> magnetism. It was at that time she met Pierre Curie, a young scientist. They <strong>fell</strong> in love immediately and got married. Marie moved to his house and they both started examining uranium and other elements to decide whether they were radioactive. It <strong>took</strong> them four years to <em>isolate</em> the radioactive source which she named radium. For this, they <strong>won</strong> a Nobel Prize in Physics in 1903. In 1906, her husband died in an accident and Marie got the position they had offered him at the Sorbonne.<br><br>
+      In 1911, she got a Nobel Prize in Chemistry. <strong>During</strong> World War I, she designed the first mobile X-Ray machine and travelled with it along the <em>front lines</em>.<br><br>
+      Marie died in July, 1934 in Paris. She died <strong>of</strong> radiation poisoning. She worked hard and proved that if a person keeps to their <em>goals</em>, they will <strong>succeed</strong>. For her, success came with the two Nobel Prizes she received and the fact that she was the first woman to ever get one. We all <em>owe</em> her our respect and admiration.
+    </div>
+
+    <div id="question-text" class="question-text"></div>
+    <div id="options-container" class="options-list"></div>
+
+    <button id="next-btn" class="btn" style="margin-top: auto;" onclick="submitAnswer()">Ответить и далее</button>
+  </div>
+  <!-- Экран 3: Итоги, отправка в MAX и работа над ошибками -->
+  <div id="result-screen" class="hidden" style="text-align: center;">
+    <h2 id="result-title">Работа завершена!</h2>
+    <p id="result-student" style="font-size: 14px; color: var(--muted); margin-top: 0;"></p>
+
+    <div id="grade-badge" class="grade-circle grade-5">
+      <span style="font-size: 11px; font-weight: 600;">ОЦЕНКА</span>
+      <span id="final-grade" style="font-size: 38px; line-height: 1;">5</span>
+    </div>
+
+    <p style="font-size: 17px; margin: 0 0 6px;">
+      Результат: <strong id="score-text">0 из 15</strong> (<span id="percent-text">0%</span>)
+    </p>
+    <p id="grade-comment" style="font-size: 14px; color: var(--muted); margin: 0 0 16px;"></p>
+
+    <div id="cheat-alert" class="hidden" style="background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 600;">
+      Тест аннулирован из-за выхода из браузера.
+    </div>
+
+    <!-- Отправка в мессенджер MAX -->
+    <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; margin-bottom: 18px;">
+      <a id="send-max-link" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="background: #5b21b6;" onclick="copyReportFallback()">
+        ✉️ Отправить результат в MAX
+      </a>
+      <div id="copy-status" style="font-size: 12px; color: var(--success); margin-top: 6px;"></div>
+    </div>
+
+    <!-- Разбор ошибок и правильных ответов -->
+    <div style="text-align: left; border-top: 2px solid #e2e8f0; padding-top: 14px;">
+      <h3 style="font-size: 16px; margin: 0 0 10px;">Разбор ответов:</h3>
+      <div id="review-container" class="review-list"></div>
+    </div>
+
+    <div style="font-size: 11px; color: #94a3b8; margin-top: 18px;">
+      ID устройства: <span id="device-id-display"></span>
+    </div>
+  </div>
+</div>
+<script>
+  const QUESTIONS_BANK = [
+    // БАЗОВЫЙ (25 сек)
+    {
+      q: "True, False or Not Stated: Maria Sklodowski had four older brothers and sisters.",
+      options: ["True", "False", "Not Stated"],
+      correct: "True",
+      diff: "easy",
+      time: 25
+    },
+    {
+      q: "True, False or Not Stated: After her mother died, Manya worked as a teacher at a local school.",
+      options: ["True", "False", "Not Stated"],
+      correct: "False",
+      diff: "easy",
+      time: 25
+    },
+    {
+      q: "True, False or Not Stated: Manya supported her sister Bronya financially while Bronya was studying in Paris.",
+      options: ["True", "False", "Not Stated"],
+      correct: "True",
+      diff: "easy",
+      time: 25
+    },
+    {
+      q: "True, False or Not Stated: Marie Curie was the first woman to teach at the Sorbonne.",
+      options: ["True", "False", "Not Stated"],
+      correct: "Not Stated",
+      diff: "easy",
+      time: 25
+    },
+    {
+      q: "True, False or Not Stated: Marie Curie won two Nobel Prizes in the exact same scientific field.",
+      options: ["True", "False", "Not Stated"],
+      correct: "False",
+      diff: "easy",
+      time: 25
+    },
+
+    // СРЕДНИЙ (35 сек)
+    {
+      q: "Why did Manya change her name to Marie?",
+      options: [
+        "When she moved to France to study at the Sorbonne",
+        "Because her husband Pierre asked her to",
+        "Because she wanted to hide from the police",
+        "When she won her first Nobel Prize"
+      ],
+      correct: "When she moved to France to study at the Sorbonne",
+      diff: "medium",
+      time: 35
+    },
+    {
+      q: "What subjects did Marie get her Master's degree in?",
+      options: [
+        "Physics and Maths",
+        "Chemistry and Medicine",
+        "Biology and Physics",
+        "Maths and Chemistry"
+      ],
+      correct: "Physics and Maths",
+      diff: "medium",
+      time: 35
+    },
+    {
+      q: "How did Marie get a teaching position at the Sorbonne in 1906?",
+      options: [
+        "She got the position offered to her husband after his death",
+        "Her sister Bronya recommended her to the university",
+        "She won a special competition for young scientists",
+        "The French government created a new department for her"
+      ],
+      correct: "She got the position offered to her husband after his death",
+      diff: "medium",
+      time: 35
+    },
+    {
+      q: "What did Marie Curie design during World War I?",
+      options: [
+        "The first mobile X-Ray machine",
+        "A new type of protective mask",
+        "A portable radio transmitter",
+        "An antibiotic for wounded soldiers"
+      ],
+      correct: "The first mobile X-Ray machine",
+      diff: "medium",
+      time: 35
+    },
+    {
+      q: "What caused Marie Curie's death in July, 1934?",
+      options: [
+        "Radiation poisoning",
+        "A tragic traffic accident",
+        "A severe illness caught on the front lines",
+        "Heart failure"
+      ],
+      correct: "Radiation poisoning",
+      diff: "medium",
+      time: 35
+    },
+
+    // ПОВЫШЕННЫЙ (45 сек)
+    {
+      q: "Choose the correct word from the text: 'It _____ them four years to isolate the radioactive source which she named radium.'",
+      options: ["took", "spent", "lasted", "had"],
+      correct: "took",
+      diff: "hard",
+      time: 45
+    },
+    {
+      q: "Choose the correct preposition from the text: 'When she graduated from university, she started research _____ magnetism.'",
+      options: ["into", "at", "with", "for"],
+      correct: "into",
+      diff: "hard",
+      time: 45
+    },
+    {
+      q: "What does the word 'tutor' mean in the context: 'Manya became a tutor for a family'?",
+      options: [
+        "A private teacher who teaches a single student or a small group",
+        "A nurse who takes care of elderly people",
+        "A housekeeper who cleans and cooks",
+        "A university professor"
+      ],
+      correct: "A private teacher who teaches a single student or a small group",
+      diff: "hard",
+      time: 45
+    },
+    {
+      q: "What did Marie and Pierre Curie examine after moving into Pierre's house?",
+      options: [
+        "Uranium and other elements to decide whether they were radioactive",
+        "Different types of X-Ray machines for hospitals",
+        "Magnetic fields in various metals",
+        "New chemical medicines for infectious diseases"
+      ],
+      correct: "Uranium and other elements to decide whether they were radioactive",
+      diff: "hard",
+      time: 45
+    },
+    {
+      q: "According to the last paragraph, what did Marie Curie prove by her hard work?",
+      options: [
+        "If a person keeps to their goals, they will succeed",
+        "Science is more important than personal life",
+        "Only teamwork can lead to a Nobel Prize",
+        "Studying abroad is the only way to become famous"
+      ],
+      correct: "If a person keeps to their goals, they will succeed",
+      diff: "hard",
+      time: 45
+    }
+  ];
+  function getDeviceFingerprint() {
+    try {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.textBaseline = 'top';
+      ctx.font = '14px Arial';
+      ctx.fillText('CurieMobile8Grade2026', 2, 2);
+      const raw = [
+        navigator.userAgent,
+        navigator.language,
+        screen.width + 'x' + screen.height,
+        new Date().getTimezoneOffset(),
+        canvas.toDataURL().slice(-40)
+      ].join('|');
+      let hash = 0;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+        hash |= 0;
+      }
+      return 'MOB-' + Math.abs(hash).toString(16).toUpperCase();
+    } catch (e) {
+      return 'MOB-LOCAL';
+    }
+  }
+
+  const STORAGE_KEY = 'mc_mob_v3_' + getDeviceFingerprint();
+  let questions = [];
+  let userHistory = [];
+  let currentIdx = 0;
+  let score = 0;
+  let timerInterval = null;
+  let timeLeft = 0;
+  let selectedOption = null;
+  let testActive = false;
+  let violations = 0;
+  let studentInfo = { name: '', cls: '' };
+  let savedReportText = '';
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = getSavedAttempt();
+    if (saved) showFinalScreen(saved, true);
+    setupTeacherReset();
+  });
+
+  function getSavedAttempt() {
+    try {
+      const ls = localStorage.getItem(STORAGE_KEY);
+      if (ls) return JSON.parse(ls);
+      const match = document.cookie.match(new RegExp('(^| )' + STORAGE_KEY + '=([^;]+)'));
+      if (match) return JSON.parse(decodeURIComponent(match[2]));
+    } catch (e) {}
+    return null;
+  }
+
+  function saveAttempt(data) {
+    try {
+      const str = JSON.stringify(data);
+      localStorage.setItem(STORAGE_KEY, str);
+      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(str)}; max-age=31536000; path=/`;
+    } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startTest() {
+    const name = document.getElementById('student-name').value.trim();
+    const cls = document.getElementById('student-class').value.trim();
+    if (name.length < 3 || cls.length < 1) {
+      alert('Введите Фамилию, Имя и Класс.');
+      return;
+    }
+    if (getSavedAttempt()) {
+      showFinalScreen(getSavedAttempt(), true);
+      return;
+    }
+    studentInfo = { name, cls };
+    buildWatermark(`${name} (${cls})`);
+
+    questions = shuffle(QUESTIONS_BANK).map(item => ({
+      ...item,
+      shuffledOptions: item.diff === 'easy' ? item.options : shuffle(item.options)
+    }));
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.remove('hidden');
+
+    testActive = true;
+    currentIdx = 0;
+    score = 0;
+    userHistory = [];
+    renderQuestion();
+  }
+
+  function buildWatermark(label) {
+    const layer = document.getElementById('watermark-layer');
+    layer.innerHTML = '';
+    const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    for (let i = 0; i < 20; i++) {
+      const div = document.createElement('div');
+      div.className = 'watermark-item';
+      div.textContent = `${label} • ${timeStr}`;
+      layer.appendChild(div);
+    }
+  }
+
+  function toggleText() {
+    const box = document.getElementById('reading-passage');
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function renderQuestion() {
+    selectedOption = null;
+    const item = questions[currentIdx];
+
+    document.getElementById('q-counter').textContent = `Вопрос ${currentIdx + 1} / ${questions.length}`;
+    document.getElementById('progress-bar').style.width = `${(currentIdx / questions.length) * 100}%`;
+
+    const diffBadge = document.getElementById('q-difficulty');
+    diffBadge.className = 'badge badge-' + item.diff;
+    diffBadge.textContent = item.diff === 'easy' ? 'Базовый • 25с' : item.diff === 'medium' ? 'Средний • 35с' : 'Сложный • 45с';
+
+    document.getElementById('question-text').textContent = item.q;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    item.shuffledOptions.forEach((optText, idx) => {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      div.innerHTML = `<input type="radio" name="opt" id="opt_${idx}"><span>${optText}</span>`;
+      div.onclick = () => {
+        document.querySelectorAll('.option-item').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+        div.querySelector('input').checked = true;
+        selectedOption = optText;
+      };
+      container.appendChild(div);
+    });
+
+    startQuestionTimer(item.time);
+  }
+
+  function startQuestionTimer(seconds) {
+    clearInterval(timerInterval);
+    timeLeft = seconds;
+    updateTimerUI();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerUI();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitAnswer(true);
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    const el = document.getElementById('timer');
+    const sec = timeLeft < 10 ? '0' + timeLeft : timeLeft;
+    el.textContent = `00:${sec}`;
+    if (timeLeft <= 7) el.classList.add('danger');
+    else el.classList.remove('danger');
+  }
+  function submitAnswer(isTimeout = false) {
+    if (!testActive) return;
+    clearInterval(timerInterval);
+
+    const currentQ = questions[currentIdx];
+    const chosen = isTimeout ? '⏰ Время вышло (нет ответа)' : (selectedOption || '— Не выбрано —');
+    const isCorrect = !isTimeout && selectedOption === currentQ.correct;
+
+    if (isCorrect) score++;
+
+    userHistory.push({
+      q: currentQ.q,
+      userAns: chosen,
+      correctAns: currentQ.correct,
+      isCorrect: isCorrect
+    });
+
+    currentIdx++;
+    if (currentIdx < questions.length) renderQuestion();
+    else finishTest(false);
+  }
+
+  function calculateRussianGrade(percent) {
+    if (percent >= 85) return { grade: 5, comment: 'Отлично! Высокий уровень понимания текста.' };
+    if (percent >= 70) return { grade: 4, comment: 'Хорошо! Незначительные ошибки.' };
+    if (percent >= 50) return { grade: 3, comment: 'Удовлетворительно. Повторите текст.' };
+    return { grade: 2, comment: 'Неудовлетворительно. Тема не усвоена.' };
+  }
+
+  function finishTest(cheated = false) {
+    testActive = false;
+    clearInterval(timerInterval);
+
+    while (userHistory.length < questions.length) {
+      const remQ = questions[userHistory.length];
+      userHistory.push({
+        q: remQ.q,
+        userAns: '🚫 Аннулировано (нарушение правил)',
+        correctAns: remQ.correct,
+        isCorrect: false
+      });
+    }
+
+    const total = questions.length;
+    const finalScore = cheated ? 0 : score;
+    const percent = Math.round((finalScore / total) * 100);
+    const evalResult = cheated
+      ? { grade: 2, comment: 'Оценка «2» выставлена за нарушение правил.' }
+      : calculateRussianGrade(percent);
+
+    const record = {
+      name: studentInfo.name,
+      cls: studentInfo.cls,
+      score: finalScore,
+      total: total,
+      percent: percent,
+      grade: evalResult.grade,
+      comment: evalResult.comment,
+      cheated: cheated,
+      history: userHistory,
+      deviceId: getDeviceFingerprint(),
+      date: new Date().toLocaleString('ru-RU')
+    };
+
+    saveAttempt(record);
+    showFinalScreen(record, false);
+  }
+
+  function showFinalScreen(data, isRepeat) {
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('blur-shield').style.display = 'none';
+    document.getElementById('result-screen').classList.remove('hidden');
+
+    document.getElementById('result-title').textContent = isRepeat
+      ? 'Повторная попытка заблокирована'
+      : 'Работа завершена!';
+
+    document.getElementById('result-student').textContent = `${data.name} (${data.cls}) • ${data.date}`;
+    document.getElementById('final-grade').textContent = data.grade;
+    document.getElementById('score-text').textContent = `${data.score} из ${data.total}`;
+    document.getElementById('percent-text').textContent = `${data.percent}%`;
+    document.getElementById('grade-comment').textContent = data.comment;
+    document.getElementById('device-id-display').textContent = data.deviceId;
+
+    const badge = document.getElementById('grade-badge');
+    badge.className = 'grade-circle grade-' + data.grade;
+    if (data.cheated) document.getElementById('cheat-alert').classList.remove('hidden');
+
+    const statusText = data.cheated ? ' [АННУЛИРОВАНО]' : '';
+    savedReportText =
+      `Тест: Marie Curie (8 кл.)\n` +
+      `Ученик: ${data.name}, ${data.cls}\n` +
+      `Оценка: ${data.grade}${statusText}\n` +
+      `Баллы: ${data.score}/${data.total} (${data.percent}%)\n` +
+      `ID: ${data.deviceId}`;
+
+    const maxLink = document.getElementById('send-max-link');
+    if (maxLink) {
+      maxLink.href = 'https://max.ru' + encodeURIComponent(savedReportText);
+    }
+
+    const reviewBox = document.getElementById('review-container');
+    reviewBox.innerHTML = '';
+    (data.history || []).forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'review-card ' + (item.isCorrect ? 'ok' : 'err');
+      card.innerHTML = `
+        <div style="font-weight: 700; margin-bottom: 4px;">${index + 1}. ${escapeHtml(item.q)}</div>
+        <div>Ваш ответ: <strong>${escapeHtml(item.userAns)}</strong> ${item.isCorrect ? '✅' : '❌'}</div>
+        ${!item.isCorrect ? `<div style="color: #166534; margin-top: 3px;">Правильный ответ: <strong>${escapeHtml(item.correctAns)}</strong></div>` : ''}
+      `;
+      reviewBox.appendChild(card);
+    });
+  }
+
+  function copyReportFallback() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(savedReportText).catch(() => {});
+      document.getElementById('copy-status').textContent = 'Текст отчета скопирован в буфер обмена.';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && testActive) {
+      violations++;
+      document.getElementById('violation-count').textContent = violations;
+      if (violations >= 2) finishTest(true);
+      else document.getElementById('blur-shield').style.display = 'flex';
+    }
+  });
+
+  function resumeTest() {
+    document.getElementById('blur-shield').style.display = 'none';
+  }
+
+  function setupTeacherReset() {
+    let clicks = 0;
+    const title = document.getElementById('test-title');
+    if (!title) return;
+    title.addEventListener('click', () => {
+      clicks++;
+      if (clicks >= 5) {
+        clicks = 0;
+        const pin = prompt('Код учителя для сброса попытки (2026):');
+        if (pin === '2026') {
+          localStorage.removeItem(STORAGE_KEY);
+          document.cookie = `${STORAGE_KEY}=; max-age=0; path=/`;
+          alert('Попытка сброшена.');
+          location.reload();
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>

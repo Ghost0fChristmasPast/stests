@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Тест по чтению: Letter from Brazil</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f0f4f8;
+      color: #1e293b;
+      line-height: 1.45;
+      margin: 0;
+      padding: 0 0 32px 0;
+    }
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid #cbd5e1;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .progress-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+    .timer-badge {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      transition: background 0.3s, color 0.3s;
+    }
+    .timer-badge.warning {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .timer-badge.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .container {
+      max-width: 600px;
+      margin: 18px auto 0;
+      padding: 0 14px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 20px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .question-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: #263244;
+      font-size: 0.98rem;
+      font-family: inherit;
+      line-height: 1.4;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s, border-color 0.2s;
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    /* Еле заметная подсказка для правильного варианта */
+    .option-btn.hint-correct {
+      border-left-color: #d4e3f7;
+      color: #192231;
+    }
+    .option-btn.wrong-picked {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #991b1b;
+      opacity: 0.75;
+    }
+    .option-btn.right-picked {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 600;
+    }
+    .wrong-msg {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.98rem;
+      display: none;
+    }
+    .result-box {
+      text-align: center;
+      display: none;
+    }
+    .result-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .result-score {
+      font-size: 1.05rem;
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .restart-btn {
+      width: 100%;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      background: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="sticky-header">
+  <div class="progress-text" id="progress-text">Вопрос 1 из 12</div>
+  <div class="timer-badge" id="timer">00:40</div>
+</div>
+
+<div class="container">
+  <div class="card" id="quiz-card">
+    <div class="question-title" id="question-title"></div>
+    <div class="options-list" id="options-list"></div>
+    <div class="wrong-msg" id="wrong-msg">Не этот</div>
+  </div>
+
+  <div class="card result-box" id="result-box">
+    <div class="result-title">Задание завершено</div>
+    <div class="result-score" id="result-score"></div>
+    <button type="button" class="restart-btn" onclick="restartQuiz()">Пройти ещё раз</button>
+  </div>
+</div>
+<script>
+  const QUIZ_DATA = [
+    {
+      q: "1. Where and when was Ann Myles's letter written?",
+      options: [
+        "In Porto De Moz on 11th April",
+        "In Saõ Sebastião de Jaçara on 20th April",
+        "At Mill House Secondary School on 20th May"
+      ],
+      correct: 1
+    },
+    {
+      q: "2. Who is Ann Myles writing this letter to?",
+      options: [
+        "To the Prime Minister of Brazil",
+        "To Mrs Da Silva and her pupils",
+        "To all the pupils and teachers at Mill House Secondary School"
+      ],
+      correct: 2
+    },
+    {
+      q: "3. How long has Ann been in Brazil when she writes the letter?",
+      options: ["Just one week", "A couple of weeks", "Almost a year"],
+      correct: 0
+    },
+    {
+      q: "4. How did the school conditions compare to Ann's expectations?",
+      options: [
+        "They were much better than she thought",
+        "They were much worse than she expected",
+        "They were exactly what she had expected"
+      ],
+      correct: 1
+    },
+    {
+      q: "5. What age group does Mrs Da Silva teach at the village school?",
+      options: [
+        "Only 11-year-old teenagers",
+        "Children from 5 to 7 years old",
+        "Pupils aged from 7 to 11 all at the same time"
+      ],
+      correct: 2
+    },
+    {
+      q: "6. Why do the village children study for only four hours a day?",
+      options: [
+        "Because one teacher has to teach all age groups simultaneously",
+        "Because the school closes due to hot weather",
+        "Because they have to work in the fields every afternoon"
+      ],
+      correct: 0
+    },
+    {
+      q: "7. Which statement about Mrs Da Silva is true according to the text?",
+      options: [
+        "She receives financial support from the government",
+        "She is not very well-paid and gets no support",
+        "She works with two teaching assistants"
+      ],
+      correct: 1
+    },
+    {
+      q: "8. What must children do if they want to continue school after Year 4?",
+      options: [
+        "Move to Porto De Moz, stay with another family, and get a job",
+        "Take a school bus to Porto De Moz every morning",
+        "Study at home with their older brothers and sisters"
+      ],
+      correct: 0
+    },
+    {
+      q: "9. Why do older students have to get a job in Porto De Moz?",
+      options: [
+        "To buy school uniforms and laptops",
+        "To pay for their rent and food",
+        "To send money back to their village teacher"
+      ],
+      correct: 1
+    },
+    {
+      q: "10. What tough decision is 11-year-old Eliane facing?",
+      options: [
+        "Whether to become a teacher or a farmer",
+        "Whether to move to another country with his siblings",
+        "He wants to finish school, but doesn't want to leave his family"
+      ],
+      correct: 2
+    },
+    {
+      q: "11. How many teachers are needed globally so children can get an education?",
+      options: ["Over 15 million", "About 4 million", "Around 11 million"],
+      correct: 0
+    },
+    {
+      q: "12. What does Ann plan to do when she returns in a couple of weeks?",
+      options: [
+        "Collect old books and send them by post",
+        "Put the school's fundraising or letter-writing ideas into action",
+        "Invite Mrs Da Silva to visit Mill House Secondary School"
+      ],
+      correct: 1
+    }
+  ];
+
+  const SECONDS_PER_QUESTION = 40;
+  let currentIndex = 0;
+  let solvedCount = 0;
+  let isTransitioning = false;
+  let timeLeft = SECONDS_PER_QUESTION;
+  let timerInterval = null;
+
+  const progressEl = document.getElementById("progress-text");
+  const timerEl = document.getElementById("timer");
+  const titleEl = document.getElementById("question-title");
+  const optionsEl = document.getElementById("options-list");
+  const wrongMsgEl = document.getElementById("wrong-msg");
+  const quizCardEl = document.getElementById("quiz-card");
+  const resultBoxEl = document.getElementById("result-box");
+  const resultScoreEl = document.getElementById("result-score");
+
+  function formatTime(sec) {
+    const s = sec.toString().padStart(2, "0");
+    return `00:${s}`;
+  }
+
+  function startQuestionTimer() {
+    clearInterval(timerInterval);
+    timeLeft = SECONDS_PER_QUESTION;
+    timerEl.textContent = formatTime(timeLeft);
+    timerEl.className = "timer-badge";
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      timerEl.textContent = formatTime(timeLeft);
+
+      if (timeLeft <= 15 && timeLeft > 7) {
+        timerEl.className = "timer-badge warning";
+      } else if (timeLeft <= 7) {
+        timerEl.className = "timer-badge danger";
+      }
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        nextQuestion();
+      }
+    }, 1000);
+  }
+
+  function renderQuestion() {
+    isTransitioning = false;
+    wrongMsgEl.style.display = "none";
+
+    const item = QUIZ_DATA[currentIndex];
+    progressEl.textContent = `Вопрос ${currentIndex + 1} из ${QUIZ_DATA.length}`;
+    titleEl.textContent = item.q;
+    optionsEl.innerHTML = "";
+
+    item.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      if (idx === item.correct) {
+        btn.classList.add("hint-correct");
+      }
+      btn.textContent = optText;
+      btn.onclick = () => handleAnswer(idx, btn);
+      optionsEl.appendChild(btn);
+    });
+
+    startQuestionTimer();
+  }
+
+  function handleAnswer(selectedIndex, btn) {
+    if (isTransitioning) return;
+    const item = QUIZ_DATA[currentIndex];
+
+    if (selectedIndex === item.correct) {
+      isTransitioning = true;
+      clearInterval(timerInterval);
+      wrongMsgEl.style.display = "none";
+      btn.classList.add("right-picked");
+      solvedCount++;
+
+      document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+      setTimeout(() => {
+        nextQuestion();
+      }, 700);
+    } else {
+      btn.classList.add("wrong-picked");
+      btn.disabled = true;
+      wrongMsgEl.style.display = "block";
+    }
+  }
+
+  function nextQuestion() {
+    currentIndex++;
+    if (currentIndex < QUIZ_DATA.length) {
+      renderQuestion();
+    } else {
+      finishQuiz();
+    }
+  }
+
+  function finishQuiz() {
+    clearInterval(timerInterval);
+    quizCardEl.style.display = "none";
+    progressEl.textContent = "Готово";
+    timerEl.textContent = "00:00";
+    timerEl.className = "timer-badge";
+
+    const total = QUIZ_DATA.length;
+    resultScoreEl.innerHTML = `Правильных ответов: <b>${solvedCount} из ${total}</b>`;
+    resultBoxEl.style.display = "block";
+  }
+
+  function restartQuiz() {
+    currentIndex = 0;
+    solvedCount = 0;
+    resultBoxEl.style.display = "none";
+    quizCardEl.style.display = "block";
+    renderQuestion();
+  }
+
+  renderQuestion();
+</script>
+
+</body>
+</html>

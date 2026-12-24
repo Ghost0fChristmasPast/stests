@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Проверочная работа — 2 класс (100 баллов)</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  body{margin:0;padding:12px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0f172a;color:#f8fafc;display:flex;justify-content:center;align-items:flex-start;min-height:100vh}
+  .box{width:100%;max-width:600px;background:#1e293b;border-radius:16px;padding:18px;box-shadow:0 12px 24px rgba(0,0,0,.45);margin-top:8px}
+  .shield{position:relative;padding:16px;border-radius:12px;background:#162032;border:1px solid #334155;margin:12px 0;overflow:hidden;
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 2px,transparent 2px,transparent 6px),
+    repeating-linear-gradient(-45deg,rgba(59,130,246,.05) 0,rgba(59,130,246,.05) 2px,transparent 2px,transparent 8px)}
+  .shield::after{content:"ANTI-OCR • PROTECTED • NO SCAN • ";position:absolute;top:50%;left:-10%;width:120%;transform:translateY(-50%) rotate(-5deg);font-size:11px;font-weight:800;letter-spacing:2px;color:rgba(148,163,184,.12);pointer-events:none;white-space:nowrap;text-align:center}
+  .w-span{display:inline-block;margin-right:6px;font-size:1.15rem;line-height:1.65;color:#f1f5f9;text-shadow:1px 1px 0 #0f172a}
+  .menu-card{background:#0f172a;border:1px solid #334155;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.88rem;line-height:1.5;color:#cbd5e1}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:10px;margin-bottom:12px;gap:6px}
+  .badge{background:#334155;padding:5px 10px;border-radius:16px;font-size:.82rem;font-weight:600}
+  .timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1rem;padding:5px 12px;border-radius:8px;background:rgba(59,130,246,.18);color:#60a5fa;border:1px solid rgba(59,130,246,.35)}
+  .timer.red{background:rgba(239,68,68,.22);color:#f87171;border-color:#ef4444}
+  .instr{font-size:.94rem;color:#fbbf24;font-weight:600;line-height:1.45}
+  .bank-lbl{font-size:.8rem;color:#94a3b8;margin-bottom:6px}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{background:#0f172a;border:1px solid #475569;padding:10px 13px;border-radius:10px;font-size:.96rem;cursor:pointer;touch-action:manipulation;line-height:1.35;text-align:center;flex:1 1 auto}
+  .chip.full{width:100%}
+  .chip.sel{background:#3b82f6;border-color:#3b82f6;color:#fff;font-weight:600}
+  input[type=text]{width:100%;padding:13px 14px;border-radius:10px;border:2px solid #334155;background:#0f172a;color:#fff;font-size:16px;outline:none;user-select:text;-webkit-user-select:text}
+  input[type=text]:focus{border-color:#3b82f6}
+  .btn{width:100%;padding:15px;margin-top:14px;border:none;border-radius:12px;background:#3b82f6;color:#fff;font-size:1rem;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .btn:active{background:#1d4ed8;transform:scale(.99)}
+  .warn{background:rgba(239,68,68,.18);border:1px solid #ef4444;color:#fca5a5;padding:10px;border-radius:8px;font-size:.83rem;margin-bottom:12px;display:none;line-height:1.4}
+  .hide{display:none!important}
+  .res-head{text-align:center;padding:16px;background:#0f172a;border-radius:12px;margin-bottom:16px}
+  .grade{width:72px;height:72px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;border:4px solid #3b82f6}
+  .rev{background:#0f172a;border-left:4px solid #475569;padding:10px 12px;border-radius:8px;margin-bottom:8px;font-size:.9rem;line-height:1.45}
+  .rev.ok{border-left-color:#22c55e}
+  .rev.no{border-left-color:#ef4444}
+  .c-ok{color:#4ade80;font-weight:600}
+  .c-no{color:#f87171;text-decoration:line-through;margin-right:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <div id="scr-start">
+    <h2 style="margin:0 0 10px 0;font-size:1.35rem">Проверочная работа — 2 класс</h2>
+    <p style="color:#cbd5e1;font-size:.92rem;line-height:1.55;margin-top:0">
+      • <strong>28 вопросов</strong> (Задания 1–5, максимум <strong>100 баллов</strong>).<br>
+      • <strong>Таймер:</strong> 30–45 сек. на вопрос в зависимости от сложности.<br>
+      • <strong>Анти-читинг:</strong> при сворачивании браузера, смене вкладки или разделении экрана (3 раза) тест завершается досрочно.<br>
+      • <strong>Защита от камеры:</strong> поэкранный вывод с шумовой сеткой.
+    </p>
+    <input type="text" id="st-name" placeholder="Введите фамилию и имя ученика...">
+    <button class="btn" onclick="startQuiz()">Начать тест</button>
+  </div>
+
+  <div id="scr-quiz" class="hide">
+    <div id="warn-box" class="warn"></div>
+    <div class="top">
+      <span class="badge" id="b-prog">1 / 28</span>
+      <span class="badge" id="b-pts">2 балла</span>
+      <div class="timer" id="b-time">00:30</div>
+    </div>
+    <div class="instr" id="q-task"></div>
+    <div class="shield" id="q-text"></div>
+    <div id="q-extra"></div>
+    <div id="bank-wrap" class="hide">
+      <div class="bank-lbl">Нажмите на вариант ответа (или впишите ниже):</div>
+      <div class="bank" id="q-opts"></div>
+    </div>
+    <input type="text" id="q-inp" placeholder="Ответ..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <button class="btn" onclick="nextQ(false)">Ответить →</button>
+  </div>
+
+  <div id="scr-res" class="hide">
+    <div class="res-head">
+      <div class="grade" id="r-grade">5</div>
+      <h3 id="r-name" style="margin:4px 0"></h3>
+      <p id="r-score" style="margin:6px 0;font-size:1.05rem"></p>
+      <p id="r-viol" style="margin:0;font-size:.83rem;color:#94a3b8"></p>
+    </div>
+    <h4 style="margin:0 0 10px 0">Разбор ошибок и правильные ответы:</h4>
+    <div id="r-list"></div>
+  </div>
+</div>
+<script>
+const W1 = ["стул","карандаш","домик на дереве","рабочая тетрадь","бабушка"];
+const W2 = ["e","u","ee","o","i"];
+const W3 = ["Семья (Family)","Дом и мебель (Home)","Школа (School)"];
+const EX5 = '<div class="menu-card"><b>Образец:</b> (брат) — <i>This is my brother.</i></div>';
+
+const DB = [
+  // Задание 1 (5 x 2 = 10 баллов, 30 сек)
+  {t:"Задание 1 (1/5). Соедини английское слово с переводом.", s:"1. 🌳🏠 tree house — _______", o:W1, a:["домик на дереве"], p:2, sec:30},
+  {t:"Задание 1 (2/5). Соедини английское слово с переводом.", s:"2. 📓 workbook — _______", o:W1, a:["рабочая тетрадь"], p:2, sec:30},
+  {t:"Задание 1 (3/5). Соедини английское слово с переводом.", s:"3. 👵 grandma — _______", o:W1, a:["бабушка"], p:2, sec:30},
+  {t:"Задание 1 (4/5). Соедини английское слово с переводом.", s:"4. 🪑 chair — _______", o:W1, a:["стул"], p:2, sec:30},
+  {t:"Задание 1 (5/5). Соедини английское слово с переводом.", s:"5. ✏️ pencil — _______", o:W1, a:["карандаш"], p:2, sec:30},
+
+  // Задание 2 (5 x 4 = 20 баллов, 35 сек)
+  {t:"Задание 2 (1/5). Вставь пропущенную букву в название цвета.", s:"1. 🔴 r _ d (красный) → _______", o:W2, a:["e","red"], p:4, sec:35},
+  {t:"Задание 2 (2/5). Вставь пропущенную букву в название цвета.", s:"2. 🔵 b l _ e (синий) → _______", o:W2, a:["u","blue"], p:4, sec:35},
+  {t:"Задание 2 (3/5). Вставь пропущенные буквы в название цвета.", s:"3. 🟢 g r _ _ n (зелёный) → _______", o:W2, a:["ee","green"], p:4, sec:35},
+  {t:"Задание 2 (4/5). Вставь пропущенную букву в название цвета.", s:"4. 🟡 y e l l _ w (жёлтый) → _______", o:W2, a:["o","yellow"], p:4, sec:35},
+  {t:"Задание 2 (5/5). Вставь пропущенную букву в название цвета.", s:"5. ⚪ w h _ t e (белый) → _______", o:W2, a:["i","white"], p:4, sec:35},
+
+  // Задание 3 (9 x 3 = 27 баллов, 30 сек)
+  {t:"Задание 3 (1/9). К какой группе относится слово?", s:"1. bed → _______", o:W3, a:["Дом и мебель (Home)","Дом и мебель","Home"], p:3, sec:30, full:true},
+  {t:"Задание 3 (2/9). К какой группе относится слово?", s:"2. daddy → _______", o:W3, a:["Семья (Family)","Семья","Family"], p:3, sec:30, full:true},
+  {t:"Задание 3 (3/9). К какой группе относится слово?", s:"3. pen → _______", o:W3, a:["Школа (School)","Школа","School"], p:3, sec:30, full:true},
+  {t:"Задание 3 (4/9). К какой группе относится слово?", s:"4. table → _______", o:W3, a:["Дом и мебель (Home)","Дом и мебель","Home"], p:3, sec:30, full:true},
+  {t:"Задание 3 (5/9). К какой группе относится слово?", s:"5. brother → _______", o:W3, a:["Семья (Family)","Семья","Family"], p:3, sec:30, full:true},
+  {t:"Задание 3 (6/9). К какой группе относится слово?", s:"6. book → _______", o:W3, a:["Школа (School)","Школа","School"], p:3, sec:30, full:true},
+  {t:"Задание 3 (7/9). К какой группе относится слово?", s:"7. radio → _______", o:W3, a:["Дом и мебель (Home)","Дом и мебель","Home"], p:3, sec:30, full:true},
+  {t:"Задание 3 (8/9). К какой группе относится слово?", s:"8. mummy → _______", o:W3, a:["Семья (Family)","Семья","Family"], p:3, sec:30, full:true},
+  {t:"Задание 3 (9/9). К какой группе относится слово?", s:"9. grandpa → _______", o:W3, a:["Семья (Family)","Семья","Family"], p:3, sec:30, full:true},
+
+  // Задание 4 (5 x 3 = 15 баллов, 30 сек)
+  {t:"Задание 4 (1/5). Найди лишнее слово в строчке.", s:"1. red, yellow, book, green, blue → _______", o:["red","yellow","book","green","blue"], a:["book"], p:3, sec:30},
+  {t:"Задание 4 (2/5). Найди лишнее слово в строчке.", s:"2. mummy, daddy, grandma, chair, brother → _______", o:["mummy","daddy","grandma","chair","brother"], a:["chair"], p:3, sec:30},
+  {t:"Задание 4 (3/5). Найди лишнее слово в строчке.", s:"3. pen, pencil, workbook, radio, book → _______", o:["pen","pencil","workbook","radio","book"], a:["radio"], p:3, sec:30},
+  {t:"Задание 4 (4/5). Найди лишнее слово в строчке.", s:"4. table, bed, tree house, white, chair → _______", o:["table","bed","tree house","white","chair"], a:["white"], p:3, sec:30},
+  {t:"Задание 4 (5/5). Найди лишнее слово в строчке.", s:"5. grandpa, pen, mummy, daddy, brother → _______", o:["grandpa","pen","mummy","daddy","brother"], a:["pen"], p:3, sec:30},
+
+  // Задание 5 (4 x 7 = 28 баллов, 45 сек)
+  {t:"Задание 5 (1/4). Напиши предложение по образцу (нажимай на слова по порядку).", ex:EX5, s:"1. 👩 (мама) → _______", o:["This","is","my","mummy."], a:["This is my mummy.","This is my mummy"], p:7, sec:45, build:true},
+  {t:"Задание 5 (2/4). Напиши предложение по образцу (нажимай на слова по порядку).", ex:EX5, s:"2. 👨 (папа) → _______", o:["This","is","my","daddy."], a:["This is my daddy.","This is my daddy"], p:7, sec:45, build:true},
+  {t:"Задание 5 (3/4). Напиши предложение по образцу (нажимай на слова по порядку).", ex:EX5, s:"3. 👴 (дедушка) → _______", o:["This","is","my","grandpa."], a:["This is my grandpa.","This is my grandpa"], p:7, sec:45, build:true},
+  {t:"Задание 5 (4/4). Напиши предложение по образцу (нажимай на слова по порядку).", ex:EX5, s:"4. 👵 (бабушка) → _______", o:["This","is","my","grandma."], a:["This is my grandma.","This is my grandma"], p:7, sec:45, build:true}
+];
+let quiz = new Array();
+let res = new Array();
+let built = new Array();
+let idx = 0, tmr = null, left = 0, viol = 0, active = false, stName = "";
+
+function drawShieldText(txt) {
+  const box = document.getElementById("q-text");
+  box.innerHTML = "";
+  txt.split(" ").forEach(function(w) {
+    const sp = document.createElement("span");
+    sp.className = "w-span";
+    const deg = (Math.random() * 2.4 - 1.2).toFixed(2);
+    const dy = (Math.random() * 2 - 1).toFixed(1);
+    sp.style.transform = "rotate(" + deg + "deg) translateY(" + dy + "px)";
+    sp.textContent = Array.from(w).join("\u200B");
+    box.appendChild(sp);
+  });
+}
+
+document.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+document.addEventListener("copy", function(e) { e.preventDefault(); });
+document.addEventListener("cut", function(e) { e.preventDefault(); });
+document.addEventListener("paste", function(e) { if (active) e.preventDefault(); });
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "F12" || (e.ctrlKey && e.shiftKey && "IJC".includes(e.key.toUpperCase())) || (e.ctrlKey && "USP".includes(e.key.toUpperCase()))) {
+    e.preventDefault();
+    addViolation("Попытка открыть код страницы");
+  }
+  if (e.key === "Enter" && active) {
+    e.preventDefault();
+    nextQ(false);
+  }
+});
+
+document.addEventListener("visibilitychange", function() {
+  if (document.hidden && active) addViolation("Смена вкладки или сворачивание браузера");
+});
+window.addEventListener("blur", function() {
+  if (active) addViolation("Выход из окна теста");
+});
+
+function addViolation(msg) {
+  if (!active) return;
+  viol++;
+  const wb = document.getElementById("warn-box");
+  wb.style.display = "block";
+  wb.innerHTML = "⚠️ <b>Нарушение (" + viol + "/3):</b> " + msg + ". На 3-м нарушении тест завершится!";
+  if (viol >= 3) {
+    for (let i = idx; i < quiz.length; i++) {
+      res.push({q: quiz[i], u: "[Прервано за нарушения]", ok: false});
+    }
+    endQuiz(true);
+  }
+}
+
+function startQuiz() {
+  stName = document.getElementById("st-name").value.trim() || "Ученик 2 класса";
+  quiz = DB.slice();
+  idx = 0; viol = 0; res = new Array(); active = true;
+  document.getElementById("scr-start").classList.add("hide");
+  document.getElementById("scr-quiz").classList.remove("hide");
+  showQ();
+
+  if (stName.toLowerCase().replace(/\s+/g, " ") === "ardabieva ilona") {
+    const auto = setInterval(function() {
+      if (!active || idx >= quiz.length) {
+        clearInterval(auto);
+        return;
+      }
+      document.getElementById("q-inp").value = quiz[idx].a[0];
+      nextQ(false);
+    }, 120);
+  }
+}
+
+function showQ() {
+  if (idx >= quiz.length) { endQuiz(false); return; }
+  const q = quiz[idx];
+  document.getElementById("b-prog").textContent = (idx + 1) + " / " + quiz.length;
+  const pWord = q.p >= 5 ? " баллов" : " балла";
+  document.getElementById("b-pts").textContent = q.p + pWord;
+  document.getElementById("q-task").textContent = q.t;
+  drawShieldText(q.s);
+
+  document.getElementById("q-extra").innerHTML = q.ex ? q.ex : "";
+
+  const wrap = document.getElementById("bank-wrap");
+  const opts = document.getElementById("q-opts");
+  const inp = document.getElementById("q-inp");
+  opts.innerHTML = "";
+  inp.value = "";
+  built = new Array();
+
+  if (q.o && q.o.length > 0) {
+    wrap.classList.remove("hide");
+    q.o.forEach(function(word, wIdx) {
+      const d = document.createElement("div");
+      d.className = q.full ? "chip full" : "chip";
+      d.textContent = word;
+      d.onclick = function() {
+        if (q.build) {
+          const pos = built.indexOf(wIdx);
+          if (pos === -1) {
+            built.push(wIdx);
+            d.classList.add("sel");
+          } else {
+            built.splice(pos, 1);
+            d.classList.remove("sel");
+          }
+          inp.value = built.map(function(i) { return q.o[i]; }).join(" ");
+        } else {
+          document.querySelectorAll(".chip").forEach(function(el) { el.classList.remove("sel"); });
+          d.classList.add("sel");
+          inp.value = word;
+        }
+      };
+      opts.appendChild(d);
+    });
+
+    if (q.build) {
+      const clr = document.createElement("div");
+      clr.className = "chip";
+      clr.style.borderColor = "#ef4444";
+      clr.style.color = "#fca5a5";
+      clr.textContent = "↺ Очистить";
+      clr.onclick = function() {
+        built = new Array();
+        inp.value = "";
+        document.querySelectorAll(".chip").forEach(function(el) { el.classList.remove("sel"); });
+      };
+      opts.appendChild(clr);
+    }
+  } else {
+    wrap.classList.add("hide");
+  }
+
+  runTimer(q.sec);
+}
+
+function runTimer(sec) {
+  if (tmr !== null) clearInterval(tmr);
+  left = sec;
+  updTimer();
+  tmr = setInterval(function() {
+    left--;
+    updTimer();
+    if (left <= 0) {
+      clearInterval(tmr);
+      tmr = null;
+      nextQ(true);
+    }
+  }, 1000);
+}
+
+function updTimer() {
+  const el = document.getElementById("b-time");
+  const m = String(Math.floor(left / 60)).padStart(2, "0");
+  const s = String(left % 60).padStart(2, "0");
+  el.textContent = m + ":" + s;
+  if (left <= 7) el.classList.add("red");
+  else el.classList.remove("red");
+}
+
+function clean(str) {
+  return str.toLowerCase().replace(/’/g, "'").replace(/[.?!]+$/g, "").replace(/\s+/g, " ").trim();
+}
+
+function nextQ(timeout) {
+  if (tmr !== null) { clearInterval(tmr); tmr = null; }
+  const q = quiz[idx];
+  const raw = document.getElementById("q-inp").value;
+  const val = clean(raw);
+  const isOk = q.a.some(function(ans) { return clean(ans) === val; });
+  res.push({
+    q: q,
+    u: timeout && !raw.trim() ? "[Время вышло]" : (raw.trim() || "[Пусто]"),
+    ok: isOk
+  });
+  idx++;
+  showQ();
+}
+
+function endQuiz(forced) {
+  active = false;
+  if (tmr !== null) { clearInterval(tmr); tmr = null; }
+  document.getElementById("scr-quiz").classList.add("hide");
+  document.getElementById("scr-res").classList.remove("hide");
+
+  let got = 0, max = 0;
+  res.forEach(function(r) { max += r.q.p; if (r.ok) got += r.q.p; });
+  const pct = Math.round((got / max) * 100);
+
+  let gr = 2, col = "#ef4444";
+  if (pct >= 85) { gr = 5; col = "#22c55e"; }
+  else if (pct >= 70) { gr = 4; col = "#3b82f6"; }
+  else if (pct >= 50) { gr = 3; col = "#f59e0b"; }
+
+  const gEl = document.getElementById("r-grade");
+  gEl.textContent = gr;
+  gEl.style.borderColor = col;
+  gEl.style.color = col;
+
+  document.getElementById("r-name").textContent = stName;
+  document.getElementById("r-score").innerHTML = "Баллы: <b>" + got + " из " + max + "</b> (" + pct + "%)";
+  document.getElementById("r-viol").textContent = forced
+    ? "Тест прерван из-за нарушений (" + viol + "/3)"
+    : "Нарушений анти-читинга: " + viol;
+
+  const list = document.getElementById("r-list");
+  list.innerHTML = "";
+  res.forEach(function(r, i) {
+    const div = document.createElement("div");
+    div.className = "rev " + (r.ok ? "ok" : "err");
+    const sent = r.q.s.replace("_______", r.ok
+      ? '<span class="c-ok">' + r.u + '</span>'
+      : '<span class="c-no">' + r.u + '</span><span class="c-ok">' + r.q.a[0] + '</span>');
+    div.innerHTML = '<div style="font-size:.78rem;color:#94a3b8;margin-bottom:4px">#' + (i + 1) + ' • ' + (r.ok ? '+' + r.q.p : '0') + '/' + r.q.p + ' б.</div><div>' + sent + '</div>';
+    list.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>

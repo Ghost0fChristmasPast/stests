@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight 5: Module 3a & 3b Test</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 16px;
+        }
+        .container { max-width: 640px; margin: 0 auto; }
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        header h1 { font-size: 1.35rem; margin-bottom: 6px; }
+        header p { font-size: 0.9rem; opacity: 0.9; }
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .task-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--primary);
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 8px;
+        }
+        .question-item {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border);
+        }
+        .question-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+        .question-text { font-weight: 500; margin-bottom: 8px; font-size: 0.98rem; }
+        .options-group { display: flex; flex-wrap: wrap; gap: 8px; }
+        .radio-label {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg);
+            padding: 8px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .radio-label input { margin-right: 8px; accent-color: var(--primary); width: 16px; height: 16px; }
+        select, input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background-color: #fff;
+            color: var(--text);
+        }
+        .feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            display: none;
+        }
+        .feedback.correct { display: block; background: var(--success-bg); color: var(--success-text); }
+        .feedback.incorrect { display: block; background: var(--error-bg); color: var(--error-text); }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        button {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .btn-submit { background: var(--primary); color: white; }
+        .btn-reset { background: #e5e7eb; color: var(--text); }
+        #result-box {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+        .score-big { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 6px 0; }
+        .grade-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Spotlight 5: Module 3a & 3b</h1>
+        <p>My Home, My Castle — Интерактивный тест</p>
+    </header>
+    <form id="quizForm">
+        <div class="card">
+            <div class="task-title">Задание 1. Найди лишнее слово (Vocabulary)</div>
+            <div class="question-item">
+                <div class="question-text">1. Выбери лишнее слово:</div>
+                <div class="options-group">
+                    <label class="radio-label"><input type="radio" name="q1_1" value="kitchen"> kitchen</label>
+                    <label class="radio-label"><input type="radio" name="q1_1" value="bedroom"> bedroom</label>
+                    <label class="radio-label"><input type="radio" name="q1_1" value="sofa"> sofa</label>
+                    <label class="radio-label"><input type="radio" name="q1_1" value="bathroom"> bathroom</label>
+                </div>
+                <div class="feedback" id="fb_q1_1"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">2. Выбери лишнее слово:</div>
+                <div class="options-group">
+                    <label class="radio-label"><input type="radio" name="q1_2" value="wardrobe"> wardrobe</label>
+                    <label class="radio-label"><input type="radio" name="q1_2" value="armchair"> armchair</label>
+                    <label class="radio-label"><input type="radio" name="q1_2" value="cooker"> cooker</label>
+                    <label class="radio-label"><input type="radio" name="q1_2" value="living room"> living room</label>
+                </div>
+                <div class="feedback" id="fb_q1_2"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">3. Выбери лишнее слово:</div>
+                <div class="options-group">
+                    <label class="radio-label"><input type="radio" name="q1_3" value="fridge"> fridge</label>
+                    <label class="radio-label"><input type="radio" name="q1_3" value="sink"> sink</label>
+                    <label class="radio-label"><input type="radio" name="q1_3" value="bed"> bed</label>
+                    <label class="radio-label"><input type="radio" name="q1_3" value="table"> table</label>
+                </div>
+                <div class="feedback" id="fb_q1_3"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">4. Выбери лишнее слово:</div>
+                <div class="options-group">
+                    <label class="radio-label"><input type="radio" name="q1_4" value="first"> first</label>
+                    <label class="radio-label"><input type="radio" name="q1_4" value="two"> two</label>
+                    <label class="radio-label"><input type="radio" name="q1_4" value="third"> third</label>
+                    <label class="radio-label"><input type="radio" name="q1_4" value="fifth"> fifth</label>
+                </div>
+                <div class="feedback" id="fb_q1_4"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="task-title">Задание 2. Вставь is или are (There is / There are)</div>
+            <div class="question-item">
+                <div class="question-text">1. There _______ a big carpet on the floor.</div>
+                <select name="q2_1">
+                    <option value="">-- Выбери ответ --</option>
+                    <option value="is">is</option>
+                    <option value="are">are</option>
+                </select>
+                <div class="feedback" id="fb_q2_1"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">2. There _______ two armchairs in the living room.</div>
+                <select name="q2_2">
+                    <option value="">-- Выбери ответ --</option>
+                    <option value="is">is</option>
+                    <option value="are">are</option>
+                </select>
+                <div class="feedback" id="fb_q2_2"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">3. _______ there any books in the bookcase?</div>
+                <select name="q2_3">
+                    <option value="">-- Выбери ответ --</option>
+                    <option value="Is">Is</option>
+                    <option value="Are">Are</option>
+                </select>
+                <div class="feedback" id="fb_q2_3"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">4. There _______ not a TV in my bedroom.</div>
+                <select name="q2_4">
+                    <option value="">-- Выбери ответ --</option>
+                    <option value="is">is</option>
+                    <option value="are">are</option>
+                </select>
+                <div class="feedback" id="fb_q2_4"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">5. _______ there a mirror in the bathroom?</div>
+                <select name="q2_5">
+                    <option value="">-- Выбери ответ --</option>
+                    <option value="Is">Is</option>
+                    <option value="Are">Are</option>
+                </select>
+                <div class="feedback" id="fb_q2_5"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="task-title">Задание 3. Выбери предлог места</div>
+            <div class="question-item">
+                <div class="question-text">1. The paintings are _______ the wall (на стене).</div>
+                <select name="q3_1">
+                    <option value="">-- Выбери предлог --</option>
+                    <option value="in">in</option>
+                    <option value="on">on</option>
+                    <option value="under">under</option>
+                    <option value="behind">behind</option>
+                    <option value="next to">next to</option>
+                </select>
+                <div class="feedback" id="fb_q3_1"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">2. My cat likes sleeping _______ the bed (под кроватью).</div>
+                <select name="q3_2">
+                    <option value="">-- Выбери предлог --</option>
+                    <option value="in">in</option>
+                    <option value="on">on</option>
+                    <option value="under">under</option>
+                    <option value="behind">behind</option>
+                    <option value="next to">next to</option>
+                </select>
+                <div class="feedback" id="fb_q3_2"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">3. There is a fridge _______ the cooker (рядом с плитой).</div>
+                <select name="q3_3">
+                    <option value="">-- Выбери предлог --</option>
+                    <option value="in">in</option>
+                    <option value="on">on</option>
+                    <option value="under">under</option>
+                    <option value="behind">behind</option>
+                    <option value="next to">next to</option>
+                </select>
+                <div class="feedback" id="fb_q3_3"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">4. The clothes are _______ the wardrobe (в шкафу).</div>
+                <select name="q3_4">
+                    <option value="">-- Выбери предлог --</option>
+                    <option value="in">in</option>
+                    <option value="on">on</option>
+                    <option value="under">under</option>
+                    <option value="behind">behind</option>
+                    <option value="next to">next to</option>
+                </select>
+                <div class="feedback" id="fb_q3_4"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">5. The garden is _______ the house (позади дома).</div>
+                <select name="q3_5">
+                    <option value="">-- Выбери предлог --</option>
+                    <option value="in">in</option>
+                    <option value="on">on</option>
+                    <option value="under">under</option>
+                    <option value="behind">behind</option>
+                    <option value="next to">next to</option>
+                </select>
+                <div class="feedback" id="fb_q3_5"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="task-title">Задание 4. Переведи на английский язык</div>
+            <div class="question-item">
+                <div class="question-text">1. В кухне есть холодильник и плита.</div>
+                <input type="text" name="q4_1" placeholder="Напиши перевод на английском...">
+                <div class="feedback" id="fb_q4_1"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">2. Моя спальня находится на втором этаже (по британской системе).</div>
+                <input type="text" name="q4_2" placeholder="Напиши перевод на английском...">
+                <div class="feedback" id="fb_q4_2"></div>
+            </div>
+            <div class="question-item">
+                <div class="question-text">3. В гостиной нет книжного шкафа.</div>
+                <input type="text" name="q4_3" placeholder="Напиши перевод на английском...">
+                <div class="feedback" id="fb_q4_3"></div>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="btn-submit" onclick="checkQuiz()">Проверить ответы</button>
+            <button type="button" class="btn-reset" onclick="resetQuiz()">Сбросить и пройти заново</button>
+        </div>
+    </form>
+
+    <div id="result-box">
+        <div>Твой результат:</div>
+        <div class="score-big" id="score-text">0 из 17</div>
+        <div id="percent-text">Выполнено правильно: 0%</div>
+        <div class="grade-badge" id="grade-badge">Оценка: -</div>
+    </div>
+</div>
+<script>
+const answers = {
+    q1_1: { correct: ["sofa"], hint: "Правильно: sofa (остальное — названия комнат)." },
+    q1_2: { correct: ["living room"], hint: "Правильно: living room (остальное — мебель и техника)." },
+    q1_3: { correct: ["bed"], hint: "Правильно: bed (остальное находится на кухне)." },
+    q1_4: { correct: ["two"], hint: "Правильно: two (количественное числительное, остальные — порядковые)." },
+    q2_1: { correct: ["is"], hint: "Правильно: is (a big carpet — единственное число)." },
+    q2_2: { correct: ["are"], hint: "Правильно: are (two armchairs — множественное число)." },
+    q2_3: { correct: ["Are"], hint: "Правильно: Are (any books — множественное число)." },
+    q2_4: { correct: ["is"], hint: "Правильно: is (a TV — единственное число)." },
+    q2_5: { correct: ["Is"], hint: "Правильно: Is (a mirror — единственное число)." },
+    q3_1: { correct: ["on"], hint: "Правильно: on (на поверхности стены)." },
+    q3_2: { correct: ["under"], hint: "Правильно: under (под)." },
+    q3_3: { correct: ["next to"], hint: "Правильно: next to (рядом с)." },
+    q3_4: { correct: ["in"], hint: "Правильно: in (внутри шкафа)." },
+    q3_5: { correct: ["behind"], hint: "Правильно: behind (позади)." },
+    q4_1: {
+        correct: [
+            "there is a fridge and a cooker in the kitchen",
+            "there's a fridge and a cooker in the kitchen",
+            "in the kitchen there is a fridge and a cooker",
+            "in the kitchen there's a fridge and a cooker"
+        ],
+        hint: "Эталон: There is a fridge and a cooker in the kitchen."
+    },
+    q4_2: {
+        correct: [
+            "my bedroom is on the first floor",
+            "my bedroom's on the first floor"
+        ],
+        hint: "Эталон: My bedroom is on the first floor."
+    },
+    q4_3: {
+        correct: [
+            "there isn't a bookcase in the living room",
+            "there is not a bookcase in the living room",
+            "there is no bookcase in the living room",
+            "there's not a bookcase in the living room"
+        ],
+        hint: "Эталон: There isn't a bookcase in the living room."
+    }
+};
+
+function normalizeText(str) {
+    return str
+        .toLowerCase()
+        .replace(/[’‘]/g, "'")
+        .replace(/[.,!?;:]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function checkQuiz() {
+    const form = document.getElementById("quizForm");
+    let score = 0;
+    const total = Object.keys(answers).length;
+
+    for (const [key, data] of Object.entries(answers)) {
+        const fb = document.getElementById("fb_" + key);
+        const element = form.elements[key];
+        const userVal = element ? element.value : "";
+        const isTextQuestion = key.startsWith("q4_");
+        let isCorrect = false;
+
+        if (isTextQuestion) {
+            isCorrect = data.correct.includes(normalizeText(userVal));
+        } else {
+            isCorrect = data.correct.includes(userVal);
+        }
+
+        if (isCorrect) {
+            score++;
+            fb.className = "feedback correct";
+            fb.textContent = "✅ Верно! " + (isTextQuestion ? data.hint : "");
+        } else {
+            fb.className = "feedback incorrect";
+            fb.textContent = "❌ Ошибка. " + data.hint;
+        }
+    }
+
+    const percent = Math.round((score / total) * 100);
+    let grade = "Нужно повторить тему (2)";
+    let badgeBg = "#fee2e2";
+    let badgeColor = "#991b1b";
+
+    if (percent >= 88) {
+        grade = "Отлично (5)";
+        badgeBg = "#dcfce7";
+        badgeColor = "#166534";
+    } else if (percent >= 69) {
+        grade = "Хорошо (4)";
+        badgeBg = "#dbeafe";
+        badgeColor = "#1e40af";
+    } else if (percent >= 50) {
+        grade = "Удовлетворительно (3)";
+        badgeBg = "#fef9c3";
+        badgeColor = "#854d0e";
+    }
+
+    const resultBox = document.getElementById("result-box");
+    document.getElementById("score-text").textContent = `${score} из ${total}`;
+    document.getElementById("percent-text").textContent = `Выполнено правильно: ${percent}%`;
+
+    const badge = document.getElementById("grade-badge");
+    badge.textContent = grade;
+    badge.style.backgroundColor = badgeBg;
+    badge.style.color = badgeColor;
+
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth" });
+}
+
+function resetQuiz() {
+    document.getElementById("quizForm").reset();
+    document.getElementById("result-box").style.display = "none";
+    document.querySelectorAll(".feedback").forEach(fb => {
+        fb.className = "feedback";
+        fb.textContent = "";
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+</body>
+</html>
